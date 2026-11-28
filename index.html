@@ -1,55 +1,255 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Nour ❤️</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; overflow: hidden;
-      display: grid; place-items: center;
-      background: radial-gradient(circle at 50% 35%, #3b1427 0, #190d1b 48%, #090811 100%);
-      color: #fff; font-family: Georgia, 'Times New Roman', serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I Love You NOUR ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle, #400012, #170008, #080004);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+.love-text {
+    font-size: clamp(35px, 8vw, 65px);
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 20px #ff1744;
+    min-height: 1.3em;
+}
+
+.name-text {
+    font-size: clamp(45px, 10vw, 75px);
+    color: #ff1744;
+    font-weight: bold;
+    letter-spacing: 12px;
+    text-shadow: 0 0 15px #ff1744,
+                 0 0 35px #ff1744;
+    min-height: 1.4em;
+    margin-top: 10px;
+}
+
+.cursor {
+    display: inline-block;
+    animation: blink 0.7s infinite;
+    color: #ff1744;
+}
+
+.heart-container {
+    width: 230px;
+    height: 210px;
+    margin: 45px auto 0;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.heart-container.show {
+    animation: heartAppear 1s forwards;
+}
+
+.heart-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.heart-outline {
+    fill: none;
+    stroke: #ff1744;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    filter: drop-shadow(0 0 8px #ff1744);
+}
+
+.heart-container.draw .heart-outline {
+    animation: drawHeart 3s ease forwards;
+}
+
+.heart-fill {
+    fill: #ff1744;
+    opacity: 0;
+    filter: drop-shadow(0 0 15px #ff1744);
+}
+
+.heart-container.draw .heart-fill {
+    animation: fillHeart 1s ease forwards 2.5s;
+}
+
+.heart-container.pulse {
+    animation: pulse 1.2s infinite 3.5s;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
     }
-    .scene { text-align: center; padding: 24px; width: 100%; }
-    h1 {
-      margin: 0; font-size: clamp(2.2rem, 8vw, 5rem); font-weight: 500;
-      letter-spacing: .04em; opacity: 0; transform: translateY(18px);
-      animation: appear 1.2s ease forwards .4s;
-      text-shadow: 0 0 24px #ff477e55;
+}
+
+@keyframes drawHeart {
+    to {
+        stroke-dashoffset: 0;
     }
-    h1 span { display: block; color: #ff6b91; margin-top: 8px; letter-spacing: .18em; }
-    .heart-wrap { width: min( min(72vw, 390px), 390px); margin: 28px auto 0; }
-    svg { width: 100%; overflow: visible; }
-    .heart {
-      fill: none; stroke: #ff234f; stroke-width: 5; stroke-linecap: round;
-      stroke-linejoin: round; stroke-dasharray: 1100; stroke-dashoffset: 1100;
-      filter: drop-shadow(0 0 9px #ff174f) drop-shadow(0 0 22px #ff174f88);
-      animation: draw 2.6s cubic-bezier(.65,0,.35,1) forwards 1.8s;
+}
+
+@keyframes fillHeart {
+    to {
+        opacity: 1;
     }
-    .fill-heart { fill: #ff234f; opacity: 0; filter: drop-shadow(0 0 18px #ff174f99); animation: fill 1s ease forwards 4.2s; }
-    .sparkle { position: fixed; width: 5px; height: 5px; border-radius: 50%; background: #ff9ab4; opacity: .65; box-shadow: 0 0 12px #ff477e; animation: twinkle 2.8s ease-in-out infinite alternate; }
-    @keyframes appear { to { opacity: 1; transform: translateY(0); } }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes fill { to { opacity: .95; } }
-    @keyframes twinkle { from { transform: scale(.55); opacity: .2; } to { transform: scale(1.5); opacity: .9; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; } }
-  </style>
+}
+
+@keyframes heartAppear {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+</style>
 </head>
+
 <body>
-  <div class="sparkle" style="top:18%;left:17%;animation-delay:.2s"></div>
-  <div class="sparkle" style="top:25%;right:18%;animation-delay:1s"></div>
-  <div class="sparkle" style="bottom:20%;left:23%;animation-delay:1.7s"></div>
-  <div class="sparkle" style="bottom:17%;right:22%;animation-delay:.7s"></div>
-  <main class="scene">
-    <h1>I love you<span>NOUR</span></h1>
-    <div class="heart-wrap" aria-label="A red heart being drawn">
-      <svg viewBox="0 0 300 270" role="img" aria-hidden="true">
-        <path class="fill-heart" d="M150 250 C126 226 24 157 24 82 C24 20 105 1 150 66 C195 1 276 20 276 82 C276 157 174 226 150 250 Z" />
-        <path class="heart" d="M150 250 C126 226 24 157 24 82 C24 20 105 1 150 66 C195 1 276 20 276 82 C276 157 174 226 150 250 Z" />
-      </svg>
+
+<div class="container">
+
+    <div class="love-text">
+        <span id="love"></span>
+        <span class="cursor">|</span>
     </div>
-  </main>
+
+    <div class="name-text" id="name"></div>
+
+    <div class="heart-container" id="heart">
+
+        <svg class="heart-svg" viewBox="0 0 200 180">
+
+            <path
+                class="heart-fill"
+                d="M100 165
+                   C80 145 15 100 15 55
+                   C15 20 60 5 100 50
+                   C140 5 185 20 185 55
+                   C185 100 120 145 100 165 Z"
+            />
+
+            <path
+                class="heart-outline"
+                d="M100 165
+                   C80 145 15 100 15 55
+                   C15 20 60 5 100 50
+                   C140 5 185 20 185 55
+                   C185 100 120 145 100 165 Z"
+            />
+
+        </svg>
+
+    </div>
+
+</div>
+
+<script>
+
+const loveMessage = "I love you";
+const herName = "NOUR";
+
+const loveElement = document.getElementById("love");
+const nameElement = document.getElementById("name");
+const heart = document.getElementById("heart");
+
+let i = 0;
+let j = 0;
+
+function typeLove() {
+
+    if (i < loveMessage.length) {
+
+        loveElement.textContent += loveMessage[i];
+
+        i++;
+
+        setTimeout(typeLove, 150);
+
+    } else {
+
+        setTimeout(typeName, 600);
+
+    }
+
+}
+
+function typeName() {
+
+    if (j < herName.length) {
+
+        nameElement.textContent += herName[j];
+
+        j++;
+
+        setTimeout(typeName, 300);
+
+    } else {
+
+        setTimeout(showHeart, 800);
+
+    }
+
+}
+
+function showHeart() {
+
+    heart.classList.add("show");
+
+    setTimeout(() => {
+
+        heart.classList.add("draw");
+
+        setTimeout(() => {
+            heart.classList.add("pulse");
+        }, 3500);
+
+    }, 500);
+
+}
+
+window.onload = function() {
+
+    setTimeout(typeLove, 700);
+
+};
+
+</script>
+
 </body>
 </html>
