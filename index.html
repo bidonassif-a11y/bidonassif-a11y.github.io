@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A Little Surprise</title>
+<title>Welcome</title>
+
 <meta name="description" content="Someone has a special surprise for you.">
 <meta property="og:title" content="A Little Surprise">
 <meta property="og:description" content="Someone has a special surprise for you.">
@@ -141,10 +142,12 @@ body {
     0%, 100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.12);
     }
 }
+
 </style>
 </head>
 
@@ -188,6 +191,7 @@ body {
 </div>
 
 <script>
+
 const loveMessage = "I love you";
 const herName = "NOUR";
 
@@ -199,41 +203,65 @@ let i = 0;
 let j = 0;
 
 function typeLove() {
+
     if (i < loveMessage.length) {
+
         loveElement.textContent += loveMessage[i];
+
         i++;
+
         setTimeout(typeLove, 150);
+
     } else {
+
         setTimeout(typeName, 600);
+
     }
+
 }
 
 function typeName() {
+
     if (j < herName.length) {
+
         nameElement.textContent += herName[j];
+
         j++;
+
         setTimeout(typeName, 300);
+
     } else {
+
         setTimeout(showHeart, 800);
+
     }
+
 }
 
 function showHeart() {
+
     heart.classList.add("show");
 
     setTimeout(() => {
+
         heart.classList.add("draw");
 
         setTimeout(() => {
+
             heart.classList.add("pulse");
+
         }, 3500);
 
     }, 500);
+
 }
 
 window.onload = function() {
+
     setTimeout(typeLove, 700);
+
 };
+
 </script>
 
 </body>
