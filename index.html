@@ -4,7 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Love You NOUR ❤️</title>
+
+<title>A Little Surprise</title>
+<meta name="description" content="Someone has a special surprise for you.">
+<meta property="og:title" content="A Little Surprise">
+<meta property="og:description" content="Someone has a special surprise for you.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Little Surprise">
+<meta name="twitter:description" content="Someone has a special surprise for you.">
 
 <style>
 * {
@@ -99,7 +107,6 @@ body {
     animation: fillHeart 1s ease forwards 2.5s;
 }
 
-/* القلب يفضل ظاهر وينبض باستمرار */
 .heart-container.pulse {
     opacity: 1;
     animation: pulse 1.2s ease-in-out infinite;
@@ -138,7 +145,6 @@ body {
         transform: scale(1.12);
     }
 }
-
 </style>
 </head>
 
@@ -182,7 +188,6 @@ body {
 </div>
 
 <script>
-
 const loveMessage = "I love you";
 const herName = "NOUR";
 
@@ -194,63 +199,44 @@ let i = 0;
 let j = 0;
 
 function typeLove() {
-
     if (i < loveMessage.length) {
-
         loveElement.textContent += loveMessage[i];
         i++;
-
         setTimeout(typeLove, 150);
-
     } else {
-
         setTimeout(typeName, 600);
-
     }
-
 }
 
 function typeName() {
-
     if (j < herName.length) {
-
         nameElement.textContent += herName[j];
         j++;
-
         setTimeout(typeName, 300);
-
     } else {
-
         setTimeout(showHeart, 800);
-
     }
-
 }
 
 function showHeart() {
-
     heart.classList.add("show");
 
     setTimeout(() => {
-
         heart.classList.add("draw");
 
         setTimeout(() => {
-
             heart.classList.add("pulse");
-
         }, 3500);
 
     }, 500);
-
 }
 
 window.onload = function() {
     setTimeout(typeLove, 700);
 };
-
 </script>
 
 </body>
 </html>
+
 
