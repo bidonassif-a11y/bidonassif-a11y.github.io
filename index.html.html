@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Nour ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow: hidden;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 35%, #3b1427 0, #190d1b 48%, #090811 100%);
+      color: #fff; font-family: Georgia, 'Times New Roman', serif;
+    }
+    .scene { text-align: center; padding: 24px; width: 100%; }
+    h1 {
+      margin: 0; font-size: clamp(2.2rem, 8vw, 5rem); font-weight: 500;
+      letter-spacing: .04em; opacity: 0; transform: translateY(18px);
+      animation: appear 1.2s ease forwards .4s;
+      text-shadow: 0 0 24px #ff477e55;
+    }
+    h1 span { display: block; color: #ff6b91; margin-top: 8px; letter-spacing: .18em; }
+    .heart-wrap { width: min( min(72vw, 390px), 390px); margin: 28px auto 0; }
+    svg { width: 100%; overflow: visible; }
+    .heart {
+      fill: none; stroke: #ff234f; stroke-width: 5; stroke-linecap: round;
+      stroke-linejoin: round; stroke-dasharray: 1100; stroke-dashoffset: 1100;
+      filter: drop-shadow(0 0 9px #ff174f) drop-shadow(0 0 22px #ff174f88);
+      animation: draw 2.6s cubic-bezier(.65,0,.35,1) forwards 1.8s;
+    }
+    .fill-heart { fill: #ff234f; opacity: 0; filter: drop-shadow(0 0 18px #ff174f99); animation: fill 1s ease forwards 4.2s; }
+    .sparkle { position: fixed; width: 5px; height: 5px; border-radius: 50%; background: #ff9ab4; opacity: .65; box-shadow: 0 0 12px #ff477e; animation: twinkle 2.8s ease-in-out infinite alternate; }
+    @keyframes appear { to { opacity: 1; transform: translateY(0); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fill { to { opacity: .95; } }
+    @keyframes twinkle { from { transform: scale(.55); opacity: .2; } to { transform: scale(1.5); opacity: .9; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="sparkle" style="top:18%;left:17%;animation-delay:.2s"></div>
+  <div class="sparkle" style="top:25%;right:18%;animation-delay:1s"></div>
+  <div class="sparkle" style="bottom:20%;left:23%;animation-delay:1.7s"></div>
+  <div class="sparkle" style="bottom:17%;right:22%;animation-delay:.7s"></div>
+  <main class="scene">
+    <h1>I love you<span>NOUR</span></h1>
+    <div class="heart-wrap" aria-label="A red heart being drawn">
+      <svg viewBox="0 0 300 270" role="img" aria-hidden="true">
+        <path class="fill-heart" d="M150 250 C126 226 24 157 24 82 C24 20 105 1 150 66 C195 1 276 20 276 82 C276 157 174 226 150 250 Z" />
+        <path class="heart" d="M150 250 C126 226 24 157 24 82 C24 20 105 1 150 66 C195 1 276 20 276 82 C276 157 174 226 150 250 Z" />
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
