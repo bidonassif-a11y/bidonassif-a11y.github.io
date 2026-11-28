@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>I Love You NOUR ❤️</title>
 
 <style>
@@ -65,6 +64,7 @@ body {
 }
 
 .heart-container.show {
+    opacity: 1;
     animation: heartAppear 1s forwards;
 }
 
@@ -99,8 +99,10 @@ body {
     animation: fillHeart 1s ease forwards 2.5s;
 }
 
+/* القلب يفضل ظاهر وينبض باستمرار */
 .heart-container.pulse {
-    animation: pulse 1.2s infinite 3.5s;
+    opacity: 1;
+    animation: pulse 1.2s ease-in-out infinite;
 }
 
 @keyframes blink {
@@ -196,7 +198,6 @@ function typeLove() {
     if (i < loveMessage.length) {
 
         loveElement.textContent += loveMessage[i];
-
         i++;
 
         setTimeout(typeLove, 150);
@@ -214,7 +215,6 @@ function typeName() {
     if (j < herName.length) {
 
         nameElement.textContent += herName[j];
-
         j++;
 
         setTimeout(typeName, 300);
@@ -236,7 +236,9 @@ function showHeart() {
         heart.classList.add("draw");
 
         setTimeout(() => {
+
             heart.classList.add("pulse");
+
         }, 3500);
 
     }, 500);
@@ -244,12 +246,11 @@ function showHeart() {
 }
 
 window.onload = function() {
-
     setTimeout(typeLove, 700);
-
 };
 
 </script>
 
 </body>
 </html>
+
